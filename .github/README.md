@@ -1,8 +1,14 @@
 # sterilize
 
 A command-line tool for Ubuntu that sterilizes forensic destination media: it overwrites the
-media with zeros, verifies every addressable byte with zerocheck, and generates a signed
-certificate of sterilization. It can also verify media without writing to it.
+media with zeros, verifies every addressable byte with zerocheck (the bundled `zerocheck.py`),
+and generates a signed certificate of sterilization. It can also verify media without writing
+to it.
+
+**`wipe` permanently erases everything on the selected disk.** Disks the operating system uses
+are refused, and each disk must be confirmed by typing its serial number (see
+[How the operating system disk is protected](#how-the-operating-system-disk-is-protected)).
+Still, check that the selected disk is the right one before you confirm.
 
 ## Install
 
@@ -88,9 +94,9 @@ timestamped with `sterilize stamp`) so a signature can be matched to it later. T
 fingerprint on the certificate is the SHA-256 of the certificate itself, not of the `.pem`
 text file, so `sha256sum signing-certificate.pem` gives a different value. Use
 `openssl x509 -in signing-certificate.pem -outform der | sha256sum`; a PDF reader shows the
-same value in the signature's certificate details. A certificate from a
-certificate authority can replace the pair: save it as `signing.p12` (PKCS#12, with a
-passphrase). `--no-sign` leaves the digital signature off.
+same value in the signature's certificate details. A certificate from a certificate
+authority can replace the pair: save it as `signing.p12` (PKCS#12, with a passphrase).
+`--no-sign` leaves the digital signature off.
 
 ## Timestamps (--ots)
 
@@ -165,8 +171,8 @@ locked; the password is `sterilize`.
     sudo .venv/bin/python -m pytest                # plus whole runs on scratch loop devices
 
 To try the program by hand without a USB drive, `tests/loopdisk.sh` makes a 10 GB ext4 test
-image and runs the real `sterilize` on it through the test harness. The released `sterilize`
-refuses loop devices, and still does; the harness accepts only the one it is given.
+image and runs the real `sterilize` on it through the test harness. The installed `sterilize`
+refuses loop devices; only the test harness accepts one, and only the one it is given.
 
     sudo tests/loopdisk.sh reset         # make ~/sterilize-test/disk.img
     sudo tests/loopdisk.sh verify        # should fail: the disk holds data
