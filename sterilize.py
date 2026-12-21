@@ -75,7 +75,7 @@ import certificate
 import zerocheck
 from zerocheck import C, E, fmt_duration, fmt_offset, human_bytes, n_bytes, shown
 
-VERSION = "26.12.20"
+VERSION = "26.12.21"
 SCRIPT_NAME = "sterilize"
 RECORD_SCHEMA = 4
 
@@ -2026,8 +2026,9 @@ verify every addressable byte, and write a certificate of sterilization.
   -a, --all             If non-zero data is found, read on and count it all
                         {d}(optional; default: off, stop at the first non-zero
                         byte){r}
-      --ots             Timestamp the results (the .sha256 file) in the Bitcoin
-                        blockchain through OpenTimestamps; needs the internet
+      --ots             Anchor a timestamp of the results (the .sha256 file) to
+                        the Bitcoin blockchain through OpenTimestamps; needs
+                        the internet
                         {d}(optional; default: off){r}
       --no-sign         Leave the digital signature off the PDF {d}(optional;
                         default: off, the PDF is signed with the examiner's key){r}

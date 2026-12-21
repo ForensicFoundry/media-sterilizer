@@ -1,6 +1,6 @@
 [project]
 name = "media-sterilizer"
-description = "Sterilize destination media for forensic use on Ubuntu: overwrite with zeros, verify every addressable byte, and generate a certificate of sterilization."
+description = "A command-line tool for Ubuntu that sterilizes forensic destination media: it overwrites the media with zeros, verifies every addressable byte, and generates a signed certificate, with an optional OpenTimestamps proof anchored to the Bitcoin blockchain."
 readme = ".github/README.md"
 license = "GPL-3.0-or-later"
 requires-python = ">=3.15"

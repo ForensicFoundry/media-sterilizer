@@ -1,8 +1,8 @@
 # sterilize
 
-Sterilizes destination media for forensic use on Ubuntu: overwrites it with zeros, verifies
-every addressable byte with zerocheck, and generates a certificate of sterilization. It can
-also verify media without writing to it.
+A command-line tool for Ubuntu that sterilizes forensic destination media: it overwrites the
+media with zeros, verifies every addressable byte with zerocheck, and generates a signed
+certificate of sterilization. It can also verify media without writing to it.
 
 ## Install
 
@@ -32,7 +32,7 @@ Run it as yourself. `wipe` and `verify` ask sudo for root on their own; `list` n
     sterilize wipe                       # choose from a numbered menu, then more disks in a batch
     sterilize wipe /dev/sdX -c 26-001    # one named disk, no menu
     sterilize verify                     # check without writing
-    sterilize wipe --ots                 # also timestamp the results in Bitcoin
+    sterilize wipe --ots                 # also anchor an OpenTimestamps proof in Bitcoin
     sterilize stamp FILE.sha256.ots      # hours later: complete that timestamp
     sterilize --help
 
