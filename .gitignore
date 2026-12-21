@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# sterilize: records, signing keys and test disk images never belong in the repository
+sterilization-records/
+STZ-*.json
+STZ-*.pdf
+STZ-*.sha256
+STZ-*.sha256.ots
+STZ-*.receipt.txt
+*.p12
+signing-certificate.pem
+*.img

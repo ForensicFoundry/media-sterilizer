@@ -1,0 +1,45 @@
+[project]
+name = "media-sterilizer"
+description = "Sterilize destination media for forensic use on Ubuntu: overwrite with zeros, verify every addressable byte, and generate a certificate of sterilization."
+readme = ".github/README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.15"
+dependencies = [
+    "cryptography>=44",
+    "opentimestamps-client>=0.7",
+    "pyhanko>=0.29",
+    "reportlab>=4.4",
+]
+dynamic = ["version"]
+
+[project.scripts]
+sterilize = "sterilize:entry"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "sterilize.py"
+pattern = '^VERSION = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+only-include = ["sterilize.py", "certificate.py", "zerocheck.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:DSA is deprecated"]   # pyHanko imports a DSA class it never uses
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["zerocheck.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"sterilize.py" = ["E402"]   # imports follow the venv re-exec at the top
